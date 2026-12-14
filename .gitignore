@@ -505,3 +505,7 @@ scripts/figures/cache/
 # Launch-video renders from the /brag skill (thousands of frames).
 brag-output/
 eval-results/
+
+# Sage: personal profile files must never be committed
+sage-personal/
+KEVIN_DOSSIER.md
