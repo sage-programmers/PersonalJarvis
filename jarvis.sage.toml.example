@@ -1,0 +1,40 @@
+# ============================================================
+#  SAGE ASSISTANT — preset by Sage Programmers
+#  Copy the sections you want into jarvis.toml (or use Settings in the app —
+#  jarvis.toml itself must only be written via jarvis/core/config_writer.py).
+# ============================================================
+
+[persona]
+name = "Sage"
+
+[trigger]
+wake_word_enabled = true
+single_turn_mode = false        # false = the conversation stays open between questions
+hotkey_call = "ctrl+alt+s"      # start / end a conversation from the keyboard
+hotkey_hangup = "ctrl+alt+x"
+
+[trigger.wake_word]
+phrase = "Hey Sage Assistant"
+engine = "auto"                 # falls back: custom .onnx -> Vosk KWS -> local Whisper match -> hotkey only
+sensitivity = 0.6
+
+[autostart]
+enabled = true                  # start with Windows so the wake phrase works after a reboot
+
+# --- Tuned for 8 GB RAM, Intel Core i5, NO dedicated GPU -------------------
+# The app's defaults (large-v3-turbo, int8_float16) are made for a strong GPU;
+# on this PC they would be slow and use most of your memory. These values apply
+# whenever speech-to-text runs locally (offline or when you pick local in Settings).
+[stt]
+model = "small"                 # good accuracy on CPU; use "base" if it feels slow
+device = "cpu"
+compute_type = "int8"           # CPU-friendly; int8_float16 is for GPUs
+wake_model = "base"             # phrase matching for "Hey Sage Assistant"
+wake_device = "cpu"
+wake_compute_type = "int8"
+
+# Local AI model (offline fallback): install Ollama, then in Settings -> Local
+# models choose a 1.5B-3B model (about 1-2 GB). Do not use 7B+ on 8 GB RAM:
+# Windows plus the app already use roughly half of it, and a bigger model will
+# make the whole PC swap to disk and crawl. Cloud AI stays the high-quality
+# choice whenever you are online.

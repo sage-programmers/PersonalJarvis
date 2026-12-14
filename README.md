@@ -1,3 +1,5 @@
+> **Sage Assistant** — this repository is the Sage Programmers distribution of Personal Jarvis for Windows. Start with [`SAGE.md`](SAGE.md). The upstream README follows.
+
 <h1 align="center">Personal Jarvis</h1>
 
 <p align="center">

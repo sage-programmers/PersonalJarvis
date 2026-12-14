@@ -32,3 +32,10 @@ and file-name rules from @pierre/trees (https://www.npmjs.com/package/@pierre/tr
 Copyright 2025 Pierre Computer Company, used under the Apache License, Version 2.0 -
 see third_party/pierre-trees/LICENSE - and a colour table adapted from T3 Code under
 the MIT License.
+
+Sage Assistant is a modified distribution of Personal Jarvis, maintained by
+Sage Programmers (https://github.com/sage-programmers/PersonalJarvis). Changes
+include a midnight-navy / electric-blue / Aztec-gold theme, a Sage persona and
+wake-phrase preset, and Windows packaging. All upstream copyright, license and
+attribution notices above are retained. "Sage" and the Sage Programmers
+branding belong to Sage Programmers and are not part of the Apache-2.0 grant.
