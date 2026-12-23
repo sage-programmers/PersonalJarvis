@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping
 
-PRODUCT_NAME = "Personal Jarvis"
+PRODUCT_NAME = "Sage Assistant"
 PRODUCT_COMPACT_NAME = "PersonalJarvis"
 PRODUCT_SLUG = "personal-jarvis"
 
@@ -56,7 +56,7 @@ LINUX_APP_NAME = PRODUCT_NAME
 LINUX_DESKTOP_ENTRY_FILE_NAME = f"{PRODUCT_SLUG}.desktop"
 LINUX_WM_CLASS = PRODUCT_SLUG
 
-DEFAULT_OFFICIAL_REPO_SLUG = "PersonalJarvis/PersonalJarvis"
+DEFAULT_OFFICIAL_REPO_SLUG = "sage-programmers/PersonalJarvis"
 OFFICIAL_REPO_SLUG_ENV_VAR = "JARVIS_OFFICIAL_REPO_SLUG"
 
 

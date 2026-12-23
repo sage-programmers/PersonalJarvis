@@ -494,9 +494,9 @@ def test_the_installed_app_reports_a_stable_identity(make_env) -> None:
 
     assert snapshot["outside_installed_app"] is False
     assert snapshot["app_identity"] == {
-        "app_name": "Personal Jarvis",
+        "app_name": "Sage Assistant",
         "bundle_id": "com.personal-jarvis.desktop",
-        "bundle_path": "/Applications/Personal Jarvis.app",
+        "bundle_path": "/Applications/Sage Assistant.app",
         "launched_as_bundle": True,
         "stable": True,
     }

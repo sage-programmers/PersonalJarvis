@@ -23,7 +23,7 @@ What the strings are for. macOS shows the string of the RESPONSIBLE app in the
 system dialog, so each one must say, in one plain sentence, which feature the
 person is about to use. The wording follows Apple's guidance for purpose
 strings (a brief, complete sentence, specific, in the active voice, ending in a
-period). Personal Jarvis asks only when a feature needs a permission, never at
+period). Sage Assistant asks only when a feature needs a permission, never at
 launch, so every sentence names that feature.
 
 Why some keys are deliberately absent (least privilege; nothing is requested
@@ -43,7 +43,7 @@ from pathlib import Path
 
 # Must equal ``jarvis.core.branding.PRODUCT_NAME``; a parity test pins it
 # (this file may not import the package).
-PRODUCT_NAME = "Personal Jarvis"
+PRODUCT_NAME = "Sage Assistant"
 
 _USAGE_DESCRIPTIONS: dict[str, str] = {
     "NSMicrophoneUsageDescription": (

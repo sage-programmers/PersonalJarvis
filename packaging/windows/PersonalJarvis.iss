@@ -39,12 +39,12 @@
 ; the installer end-to-end test overrides it (/DAppGuid=...), so its throwaway
 ; install can never touch, upgrade or uninstall a real Personal Jarvis.
 #ifndef AppGuid
-  #define AppGuid "7F1C4E42-2E5B-4F0A-9E1B-1A7B6C0D5E88"
+  #define AppGuid "89016E37-9507-4421-9AD6-37F8CA136B30"
 #endif
 
-#define AppName "Personal Jarvis"
-#define AppPublisher "Personal Jarvis"
-#define AppUrl "https://github.com/PersonalJarvis/PersonalJarvis"
+#define AppName "Sage Assistant"
+#define AppPublisher "Sage Programmers"
+#define AppUrl "https://github.com/sage-programmers/PersonalJarvis"
 #define GuiExeName "PersonalJarvis.exe"
 #define CliExeName "jarvis.exe"
 #define UserDataDirDisplay "%LOCALAPPDATA%\Jarvis"

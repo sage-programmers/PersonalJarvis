@@ -22,7 +22,7 @@ def test_dry_run_order_launch_last(monkeypatch, capsys) -> None:
     assert rc == 0
     # The launch line must come after every prepare phase AND after the summary.
     assert out.rindex("Launching") > out.rindex("Voice models")
-    assert out.rindex("Launching") > out.rindex("Personal Jarvis is ready")
+    assert out.rindex("Launching") > out.rindex("Sage Assistant is ready")
 
 
 def test_dry_run_prints_the_numbered_journey(monkeypatch, capsys) -> None:
@@ -257,7 +257,7 @@ def test_full_profile_failure_stops_desktop_install(monkeypatch) -> None:
 
 def test_macos_launch_enters_through_application_bundle(monkeypatch, tmp_path, capsys) -> None:
     launched: dict[str, object] = {}
-    bundle = tmp_path / "Personal Jarvis.app"
+    bundle = tmp_path / "Sage Assistant.app"
     monkeypatch.setattr(installer.sys, "platform", "darwin")
     monkeypatch.setattr(
         "jarvis.setup.macos_app_bundle.macos_app_bundle_path", lambda: bundle
@@ -283,7 +283,7 @@ def test_macos_launch_enters_through_application_bundle(monkeypatch, tmp_path, c
     # hit: outro said "Launching…" but nothing opened, with no recovery path).
     out = capsys.readouterr().out
     assert "If it doesn't open, run:" in out
-    assert 'open -a "Personal Jarvis"' in out
+    assert 'open -a "Sage Assistant"' in out
 
 
 def test_launch_fallback_hint_is_shown_on_every_desktop_os(monkeypatch, capsys) -> None:
@@ -317,7 +317,7 @@ def test_linux_gui_gets_full_profile_and_app_menu_registration(
     assert rc == 0
     assert ".[full]" in out
     assert "repair desktop-shell registration" in out
-    assert 'app menu -> "Personal Jarvis"' in out
+    assert 'app menu -> "Sage Assistant"' in out
 
 
 def test_update_summary_promises_no_reonboarding(monkeypatch, capsys, tmp_path) -> None:

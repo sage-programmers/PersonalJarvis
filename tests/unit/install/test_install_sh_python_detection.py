@@ -274,7 +274,7 @@ def test_welcome_gate_asks_before_touching_anything() -> None:
     = running the command), honor JARVIS_INSTALL_YES=1, and exit 0 on No
     having touched nothing."""
     src = INSTALL_SH.read_text(encoding="utf-8")
-    assert "Would you like to install Personal Jarvis?" in src
+    assert "Would you like to install Sage Assistant?" in src
     assert "JARVIS_INSTALL_YES" in src
     assert "< /dev/tty" in src
     assert "nothing was installed" in src

@@ -1,4 +1,4 @@
-# Personal Jarvis - Windows uninstaller
+# Sage Assistant - Windows uninstaller
 #
 # Usage (from PowerShell), on a machine where Jarvis is installed:
 #   & "$env:USERPROFILE\.personal-jarvis\install\uninstall.ps1"
@@ -61,14 +61,14 @@ function Stop-JarvisProcesses([string]$Root) {
 # Standalone fallback projections of jarvis/core/branding.py. These remain
 # available even when a broken venv prevents importing the installed package.
 $DefaultInstallDirName = '.personal-jarvis'
-$WindowsShortcutFileName = 'Personal Jarvis.lnk'
+$WindowsShortcutFileName = 'Sage Assistant.lnk'
 $WindowsUninstallRegistrySubkey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalJarvis'
 $WindowsAppUserModelId = 'PersonalJarvis.PersonalJarvis'
 
 $InstallDir = if ($env:JARVIS_INSTALL_DIR) { $env:JARVIS_INSTALL_DIR } else { Join-Path $env:USERPROFILE $DefaultInstallDirName }
 $VenvPython = Join-Path $InstallDir '.venv\Scripts\python.exe'
 
-Write-Step 'Uninstall Personal Jarvis'
+Write-Step 'Uninstall Sage Assistant'
 Write-Note $InstallDir
 
 $DryRun    = $args -contains '--dry-run'
@@ -137,5 +137,5 @@ if (-not $DryRun) {
         exit 3
     }
     Write-Ok "Removed $InstallDir"
-    Write-Step 'Done. Personal Jarvis has been uninstalled.'
+    Write-Step 'Done. Sage Assistant has been uninstalled.'
 }

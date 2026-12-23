@@ -770,21 +770,21 @@ label,
          98 %  primary            near-white — a fill, never an ink */
 
     /* --- The surface ladder ---------------------------------------------- */
-    --background: 0 0% 4%; /* #0A0A0A — the room, every full-bleed region */
-    --sidebar: 0 0% 6%; /* #0F0F0F — the rail, one step up, with a visible edge */
-    --card: 0 0% 9%; /* #171717 — an OBJECT: card, bubble, composer, panel */
+    --background: 224 61% 10%; /* #0A1128 — SAGE midnight navy: the room */
+    --sidebar: 224 58% 8%; /* #0F0F0F — the rail, one step up, with a visible edge */
+    --card: 224 52% 13%; /* #171717 — an OBJECT: card, bubble, composer, panel */
     --card-foreground: 0 0% 98%;
-    --secondary: 0 0% 12%; /* #1F1F1F — the LIFT: hover, selected, tile, field */
+    --secondary: 224 46% 17%; /* #1F1F1F — the LIFT: hover, selected, tile, field */
     --secondary-foreground: 0 0% 98%; /* a selected label is ink-strong */
-    --muted: 0 0% 12%; /* = --secondary: the ~65 hover:bg-muted sites read this */
-    --input: 0 0% 12%; /* a field is a lift surface */
-    --popover: 0 0% 11%; /* #1C1C1C — the floating layer, plus .shadow-float */
+    --muted: 224 46% 17%; /* = --secondary: the ~65 hover:bg-muted sites read this */
+    --input: 224 46% 17%; /* a field is a lift surface */
+    --popover: 224 50% 15%; /* #1C1C1C — the floating layer, plus .shadow-float */
     --popover-foreground: 0 0% 98%;
-    --user-bubble: 0 0% 16%; /* #292929 — the speaker: a quiet, legible lift */
+    --user-bubble: 224 44% 20%; /* #292929 — the speaker: a quiet, legible lift */
     --user-bubble-foreground: 0 0% 98%;
-    --chat-bubble-out: 212 100% 56%;
+    --chat-bubble-out: 199 100% 40%;
     --chat-bubble-out-foreground: 0 0% 100%;
-    --chat-bubble-in: 0 0% 15%; /* #262626 — see :root */
+    --chat-bubble-in: 224 44% 19%; /* #262626 — see :root */
     --chat-bubble-in-foreground: 0 0% 95%;
     --soul-from: 347 86% 56%;
     --soul-to: 14 94% 58%;
@@ -796,26 +796,28 @@ label,
        On near-black a dark border around a dark fill reads as a wireframe
        with nothing inside it. Cursor's rims cover 0.2 % of its window — a
        composer outline and a few dividers, not an edge around every card. */
-    --surface-raised: 0 0% 15%; /* #262626 — pressed/selected rows, code blocks */
-    --border: 0 0% 15%; /* #262626 — a hairline visible on room, rail AND card */
-    --border-strong: 0 0% 22%; /* #383838 — input borders, focused card, float rim */
+    --surface-raised: 224 44% 19%; /* #262626 — pressed/selected rows, code blocks */
+    --border: 224 40% 20%; /* #262626 — a hairline visible on room, rail AND card */
+    --border-strong: 224 36% 30%; /* #383838 — input borders, focused card, float rim */
 
     /* --- Ink -------------------------------------------------------------- */
-    --foreground-strong: 0 0% 100%; /* #FFFFFF — headings, headline numbers */
-    --foreground: 0 0% 98%; /* #FAFAFA — body, labels, running text */
-    --muted-foreground: 0 0% 63%; /* #A1A1A1 — labels, meta, table heads (7.9:1 on #0A0A0A) */
-    --faint-foreground: 0 0% 48%; /* #7A7A7A — placeholder + disabled ONLY (4.7:1) */
-    --foreground-faint: 0 0% 48%; /* = --faint-foreground; the Tailwind name */
-    --foreground-secondary: 0 0% 72%; /* #B8B8B8 — body on cards, descriptions */
+    --foreground-strong: 220 60% 99%; /* #FFFFFF — headings, headline numbers */
+    --foreground: 220 40% 96%; /* #FAFAFA — body, labels, running text */
+    --muted-foreground: 221 22% 66%; /* #A1A1A1 — labels, meta, table heads (7.9:1 on #0A0A0A) */
+    --faint-foreground: 222 16% 52%; /* #7A7A7A — placeholder + disabled ONLY (4.7:1) */
+    --foreground-faint: 222 16% 52%; /* = --faint-foreground; the Tailwind name */
+    --foreground-secondary: 221 26% 76%; /* #B8B8B8 — body on cards, descriptions */
 
     /* #FFFFFF, and a FILL. It sits one step past --foreground because a
        near-black ground has headroom above the ink ceiling; the light theme
        has none above `ink` and keeps the two equal. 19.8:1. */
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%; /* the room */
-    --accent: 212 100% 62%; /* #3D8BFF — the SIGNAL: links, focus, active, selected, info */
-    --accent-foreground: 0 0% 100%;
-    --ring: 212 100% 62%;
+    --primary: 220 40% 96%;
+    --primary-foreground: 224 61% 10%; /* the room */
+    --accent: 199 100% 50%; /* #00A8FF — SAGE electric blue: the SIGNAL */
+    --gold: 43 80% 46%; /* #D4A017 — SAGE Aztec gold: highlights, orb core, premium accents */
+    --gold-foreground: 224 61% 10%;
+    --accent-foreground: 224 61% 10%; /* navy on electric blue: 7:1, white would be 2.6:1 */
+    --ring: 199 100% 50%;
     --success: 142 70% 45%; /* #22C35E — life: running, live, passed */
     --destructive: 0 72% 55%; /* #DF3A3A — fault: failed, blocked, error */
     --destructive-foreground: 0 0% 100%;
@@ -831,12 +833,12 @@ label,
     --diff-del-bg: 336 100% 36%; /* #B80049, read at 20 % */
     --gh-merged: 262 89% 72%; /* #A371F7 — GitHub dark; see :root */
 
-    --accent-rgb: 61 139 255;
+    --accent-rgb: 0 168 255;
     --scrim-rgb: 0 0 0;
     --sheen-rgb: 255 255 255;
-    --shell-rgb: 10 10 10; /* the room, as channels */
+    --shell-rgb: 10 17 40; /* the room, as channels */
 
-    --stage-bg: 0 0% 4%;
+    --stage-bg: 224 61% 10%;
     --stage-dot-rgb: 255 255 255;
     --stage-dot-strong: 0.5;
     --stage-dot-soft: 0.35;

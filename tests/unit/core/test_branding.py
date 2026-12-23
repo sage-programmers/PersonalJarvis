@@ -10,7 +10,7 @@ import pytest
 import jarvis.core.branding as branding
 
 _CURRENT_IDENTITY = {
-    "PRODUCT_NAME": "Personal Jarvis",
+    "PRODUCT_NAME": "Sage Assistant",
     "PRODUCT_COMPACT_NAME": "PersonalJarvis",
     "PRODUCT_SLUG": "personal-jarvis",
     "CONFIG_FILE_NAME": "jarvis.toml",
@@ -27,28 +27,28 @@ _CURRENT_IDENTITY = {
     "WINDOWS_UNINSTALL_REGISTRY_SUBKEY": (
         r"Software\Microsoft\Windows\CurrentVersion\Uninstall\PersonalJarvis"
     ),
-    "WINDOWS_AUTOSTART_TASK_NAME": "Personal Jarvis Autostart",
-    "WINDOWS_SHORTCUT_FILE_NAME": "Personal Jarvis.lnk",
-    "WINDOWS_AUTOSTART_DESCRIPTION": "Personal Jarvis (Autostart)",
+    "WINDOWS_AUTOSTART_TASK_NAME": "Sage Assistant Autostart",
+    "WINDOWS_SHORTCUT_FILE_NAME": "Sage Assistant.lnk",
+    "WINDOWS_AUTOSTART_DESCRIPTION": "Sage Assistant (Autostart)",
     "WINDOWS_BRANDED_LAUNCHER_FILE_NAME": "PersonalJarvis.exe",
     "WINDOWS_BRANDED_LAUNCHER_DIR_NAME": "PersonalJarvis",
     "WINDOWS_BRANDED_LAUNCH_ENV_VAR": "JARVIS_BRANDED_LAUNCH",
-    "MACOS_APP_NAME": "Personal Jarvis",
-    "MACOS_APP_DIR_NAME": "Personal Jarvis.app",
+    "MACOS_APP_NAME": "Sage Assistant",
+    "MACOS_APP_DIR_NAME": "Sage Assistant.app",
     "MACOS_EXECUTABLE_NAME": "PersonalJarvis",
     "MACOS_BUNDLE_ID": "com.personal-jarvis.desktop",
     "MACOS_DMG_BUNDLE_ID": "ai.personaljarvis.desktop",
     "MACOS_AUTOSTART_LABEL": "com.personal-jarvis.autostart",
-    "LINUX_APP_NAME": "Personal Jarvis",
+    "LINUX_APP_NAME": "Sage Assistant",
     "LINUX_DESKTOP_ENTRY_FILE_NAME": "personal-jarvis.desktop",
     "LINUX_WM_CLASS": "personal-jarvis",
-    "DEFAULT_OFFICIAL_REPO_SLUG": "PersonalJarvis/PersonalJarvis",
+    "DEFAULT_OFFICIAL_REPO_SLUG": "sage-programmers/PersonalJarvis",
     "OFFICIAL_REPO_SLUG_ENV_VAR": "JARVIS_OFFICIAL_REPO_SLUG",
-    "OFFICIAL_REPO_SLUG": "PersonalJarvis/PersonalJarvis",
-    "OFFICIAL_REPO_URL": "https://github.com/PersonalJarvis/PersonalJarvis",
-    "OFFICIAL_REPO_GIT_URL": "https://github.com/PersonalJarvis/PersonalJarvis.git",
+    "OFFICIAL_REPO_SLUG": "sage-programmers/PersonalJarvis",
+    "OFFICIAL_REPO_URL": "https://github.com/sage-programmers/PersonalJarvis",
+    "OFFICIAL_REPO_GIT_URL": "https://github.com/sage-programmers/PersonalJarvis.git",
     "OFFICIAL_RELEASES_LATEST_API_URL": (
-        "https://api.github.com/repos/PersonalJarvis/PersonalJarvis/releases/latest"
+        "https://api.github.com/repos/sage-programmers/PersonalJarvis/releases/latest"
     ),
     "UPDATER_USER_AGENT": "PersonalJarvis-Updater",
 }

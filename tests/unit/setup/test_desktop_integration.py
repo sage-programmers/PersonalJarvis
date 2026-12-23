@@ -26,7 +26,7 @@ def test_windows_uninstall_values_are_per_user_app_metadata(tmp_path: Path) -> N
 
     values = di.windows_uninstall_values(root, version="9.8.7", icon_path=icon)
 
-    assert values["DisplayName"] == "Personal Jarvis"
+    assert values["DisplayName"] == "Sage Assistant"
     assert values["DisplayVersion"] == "9.8.7"
     assert values["InstallLocation"] == str(root)
     assert str(root / "install" / "uninstall.ps1") in str(values["UninstallString"])
@@ -66,7 +66,7 @@ def test_linux_managed_install_gets_searchable_application_entry(tmp_path: Path)
     assert report.artifacts == ("applications_menu_entry",)
     entry = apps / "personal-jarvis.desktop"
     text = entry.read_text(encoding="utf-8")
-    assert "Name=Personal Jarvis" in text
+    assert "Name=Sage Assistant" in text
     assert "StartupWMClass=personal-jarvis" in text
 
 
@@ -109,7 +109,7 @@ def test_macos_managed_install_gets_real_app_bundle(
 
     assert report.ok is True
     assert report.artifacts == ("applications_bundle",)
-    assert (apps / "Personal Jarvis.app" / "Contents" / "Info.plist").is_file()
+    assert (apps / "Sage Assistant.app" / "Contents" / "Info.plist").is_file()
 
 
 def test_macos_bundle_failure_warning_carries_recorded_reason(
@@ -206,17 +206,17 @@ def test_windows_managed_install_is_visible_to_start_and_installed_apps(
             "installed_apps_registration",
             "windows_app_identity",
         }
-        assert (programs / "Personal Jarvis.lnk").is_file()
+        assert (programs / "Sage Assistant.lnk").is_file()
         # The Desktop entry is what Windows Search can actually see: the
         # per-user Start Menu lives under %APPDATA%, which the content index
         # excludes by default (forensic 2026-08-16 — the app was unfindable by
         # name on such a box while its Start-Menu .lnk sat right there).
-        assert (desktop / "Personal Jarvis.lnk").is_file()
+        assert (desktop / "Sage Assistant.lnk").is_file()
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, subkey) as key:
-            assert winreg.QueryValueEx(key, "DisplayName")[0] == "Personal Jarvis"
+            assert winreg.QueryValueEx(key, "DisplayName")[0] == "Sage Assistant"
             assert winreg.QueryValueEx(key, "InstallLocation")[0] == str(root)
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, aumid_subkey) as key:
-            assert winreg.QueryValueEx(key, "DisplayName")[0] == "Personal Jarvis"
+            assert winreg.QueryValueEx(key, "DisplayName")[0] == "Sage Assistant"
 
         removed = di.remove_desktop_integration(
             platform="win32",
@@ -226,9 +226,9 @@ def test_windows_managed_install_is_visible_to_start_and_installed_apps(
             windows_aumid=aumid,
         )
         assert removed.ok is True
-        assert not (programs / "Personal Jarvis.lnk").exists()
+        assert not (programs / "Sage Assistant.lnk").exists()
         # An uninstall that leaves an icon on the desktop has not uninstalled.
-        assert not (desktop / "Personal Jarvis.lnk").exists()
+        assert not (desktop / "Sage Assistant.lnk").exists()
         with pytest.raises(FileNotFoundError):
             winreg.OpenKey(winreg.HKEY_CURRENT_USER, subkey)
         with pytest.raises(FileNotFoundError):
@@ -307,12 +307,12 @@ def test_frozen_uninstall_leaves_the_installers_artifacts_alone(
     apps.mkdir()
     entry = apps / "personal-jarvis.desktop"
     entry.write_text("[Desktop Entry]\n", encoding="utf-8")
-    bundle_plist = apps / "Personal Jarvis.app" / "Contents" / "Info.plist"
+    bundle_plist = apps / "Sage Assistant.app" / "Contents" / "Info.plist"
     bundle_plist.parent.mkdir(parents=True)
     bundle_plist.write_text("<plist/>\n", encoding="utf-8")
     programs = tmp_path / "Programs"
     programs.mkdir()
-    shortcut = programs / "Personal Jarvis.lnk"
+    shortcut = programs / "Sage Assistant.lnk"
     shortcut.write_bytes(b"the installer's own launcher")
 
     report = di.remove_desktop_integration(

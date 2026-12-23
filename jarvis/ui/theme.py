@@ -38,7 +38,7 @@ THEME_CHOICES: tuple[str, ...] = ("dark", "light", "system")
 #: (neutral, zero saturation, v4 2026-09-02). Mirrored by the ``--jbs-bg``
 #: tokens in ``frontend/index.html`` and the hex table in ``docs/BRAND.md``.
 WINDOW_BACKGROUND: dict[str, str] = {
-    "dark": "#0a0a0a",
+    "dark": "#0a1128",  # SAGE midnight navy
     "light": "#ffffff",
 }
 

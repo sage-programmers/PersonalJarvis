@@ -715,7 +715,7 @@ def test_windows_installer_script_waits_for_the_replaced_app() -> None:
 def test_windows_installer_identity_never_changes() -> None:
     """Every release must upgrade the same AppId, or users get two installs."""
     text = _iss_text()
-    assert '#define AppGuid "7F1C4E42-2E5B-4F0A-9E1B-1A7B6C0D5E88"' in text
+    assert '#define AppGuid "89016E37-9507-4421-9AD6-37F8CA136B30"' in text
     assert "AppId={{{#AppGuid}}" in text
 
 

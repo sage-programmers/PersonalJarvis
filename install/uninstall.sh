@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Personal Jarvis — macOS / Linux uninstaller
+# Sage Assistant — macOS / Linux uninstaller
 #
 # Usage (from any POSIX shell), on a machine where Jarvis is installed:
 #   bash ~/.personal-jarvis/install/uninstall.sh
@@ -21,7 +21,7 @@ set -euo pipefail
 # Standalone fallback projections of jarvis/core/branding.py. These remain
 # available even when a broken venv prevents importing the installed package.
 DEFAULT_INSTALL_DIR_NAME=".personal-jarvis"
-MACOS_APP_DIR_NAME="Personal Jarvis.app"
+MACOS_APP_DIR_NAME="Sage Assistant.app"
 MACOS_BUNDLE_ID="com.personal-jarvis.desktop"
 MACOS_AUTOSTART_LABEL="com.personal-jarvis.autostart"
 LINUX_DESKTOP_ENTRY_FILE_NAME="personal-jarvis.desktop"
@@ -98,7 +98,7 @@ stop_running_instances() {
     ok "Stopped the running Jarvis app ($n process(es))."
 }
 
-step 'Uninstall Personal Jarvis'
+step 'Uninstall Sage Assistant'
 note "$INSTALL_DIR"
 
 # Is this a dry run? Then never touch the folder. --yes/-y skips every prompt
@@ -193,5 +193,5 @@ if [ "$DRY_RUN" -eq 0 ]; then
         exit 3
     fi
     ok "Removed $INSTALL_DIR"
-    step 'Done. Personal Jarvis has been uninstalled.'
+    step 'Done. Sage Assistant has been uninstalled.'
 fi

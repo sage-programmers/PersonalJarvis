@@ -162,8 +162,8 @@ def test_bundled_app_icon_png_exists_for_linux() -> None:
     assert png.as_posix().endswith("jarvis/assets/icons/jarvis.png")
 
 
-def test_app_display_name_is_personal_jarvis() -> None:
-    assert APP_DISPLAY_NAME == "Personal Jarvis"
+def test_app_display_name_is_sage_assistant() -> None:
+    assert APP_DISPLAY_NAME == "Sage Assistant"
     # The grouping key itself stays the stable PascalCase AUMID.
     assert APP_USER_MODEL_ID == "PersonalJarvis.PersonalJarvis"
 
@@ -181,12 +181,12 @@ def test_register_aumid_writes_display_name_to_hkcu() -> None:
     _delete_test_key()
     try:
         ok = register_windows_app_user_model_id(
-            _TEST_AUMID, display_name="Personal Jarvis"
+            _TEST_AUMID, display_name="Sage Assistant"
         )
         assert ok is True
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _TEST_SUBKEY) as key:
             value, vtype = winreg.QueryValueEx(key, "DisplayName")
-        assert value == "Personal Jarvis"
+        assert value == "Sage Assistant"
         assert vtype == winreg.REG_SZ
     finally:
         _delete_test_key()
@@ -200,7 +200,7 @@ def test_register_aumid_writes_icon_resource_when_given() -> None:
     ico = Path(r"C:\fake\jarvis.ico")
     try:
         ok = register_windows_app_user_model_id(
-            _TEST_AUMID, display_name="Personal Jarvis", icon_path=ico
+            _TEST_AUMID, display_name="Sage Assistant", icon_path=ico
         )
         assert ok is True
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _TEST_SUBKEY) as key:
@@ -235,9 +235,9 @@ def test_register_aumid_is_idempotent() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_start_menu_shortcut_name_is_personal_jarvis() -> None:
+def test_start_menu_shortcut_name_is_sage_assistant() -> None:
     # The .lnk *file name* (sans suffix) is what the taskbar shows as the name.
-    assert START_MENU_SHORTCUT_NAME == "Personal Jarvis.lnk"
+    assert START_MENU_SHORTCUT_NAME == "Sage Assistant.lnk"
 
 
 def test_ensure_start_menu_shortcut_noop_off_windows() -> None:

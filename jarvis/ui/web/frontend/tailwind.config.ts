@@ -51,6 +51,10 @@ const config: Config = {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
+        gold: {
+          DEFAULT: "hsl(var(--gold, 43 80% 46%))",
+          foreground: "hsl(var(--gold-foreground, 224 61% 10%))",
+        },
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",

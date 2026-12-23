@@ -203,7 +203,7 @@ def test_env_seed_used_when_no_keyring_no_file(isolated, monkeypatch) -> None:
 def test_macos_identity_uses_verified_canonical_designated_requirement(
     monkeypatch, tmp_path
 ) -> None:
-    bundle_path = tmp_path / "Applications" / "Personal Jarvis.app"
+    bundle_path = tmp_path / "Applications" / "Sage Assistant.app"
     executable = bundle_path / "Contents" / "MacOS" / "PersonalJarvis"
     executable.parent.mkdir(parents=True)
     executable.write_bytes(b"Mach-O test fixture")
@@ -247,7 +247,7 @@ def test_macos_identity_rejects_a_bundle_outside_both_install_folders(
 ) -> None:
     """/Applications joined ~/Applications as canonical (BUG-216); any other
     copy of the app still never owns the Keychain item."""
-    bundle_path = tmp_path / "Downloads" / "Personal Jarvis.app"
+    bundle_path = tmp_path / "Downloads" / "Sage Assistant.app"
     executable = bundle_path / "Contents" / "MacOS" / "PersonalJarvis"
     executable.parent.mkdir(parents=True)
     executable.write_bytes(b"Mach-O test fixture")

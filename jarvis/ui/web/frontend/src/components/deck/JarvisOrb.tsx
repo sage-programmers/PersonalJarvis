@@ -1,10 +1,14 @@
 import { motion, useReducedMotion, type TargetAndTransition } from "framer-motion";
-import { PetMark } from "@/components/pets/PetMark";
+import { SageOrbCore } from "@/components/deck/SageOrbCore";
 import type { VoiceState } from "@/store/events";
 import { cn } from "@/lib/utils";
 
 /**
- * The centre of the deck: the mascot itself.
+ * The centre of the deck: the Sage orb (gold core, electric-blue ring) —
+ * `SageOrbCore`. Sage Assistant replaced the upstream mascot here; the notes
+ * below about the mascot describe the upstream design this builds on.
+ *
+ * (Upstream note:) the mascot itself.
  *
  * It used to be `/deck-orb.png` — a sphere cut out of the marketing render.
  * A picture of a light, not a light: its halo was baked in as milky white
@@ -99,7 +103,7 @@ export function JarvisOrb({
                 : { duration: 0.4 }
           }
         >
-          <PetMark size={size} reactive />
+          <SageOrbCore size={size} voiceState={voiceState} />
         </motion.div>
       </div>
     </div>
