@@ -2,7 +2,8 @@ import { useContext, type ReactNode } from "react";
 import { QueryClientContext } from "@tanstack/react-query";
 
 import { PetSprite } from "@/components/pets/PetSprite";
-import { useActivePet } from "@/hooks/usePets";
+import { SageOrbCore } from "@/components/deck/SageOrbCore";
+import { DEFAULT_PET_ID, useActivePet } from "@/hooks/usePets";
 import type { PetState } from "@/lib/petStates";
 import { cn } from "@/lib/utils";
 import { useEventStore, type VoiceState } from "@/store/events";
@@ -67,6 +68,15 @@ function ActivePetMark({
   const pet = useActivePet();
   const voiceState = useEventStore((s) => s.voiceState);
   if (!pet) return <>{fallback}</>;
+  // Sage Assistant: with no pet of the user's own choosing, the default
+  // (upstream's Gigi) is replaced by the Sage orb everywhere PetMark is drawn.
+  if (pet.id === DEFAULT_PET_ID) {
+    return (
+      <span data-testid="pet-mark" data-pet={pet.id} className={cn("inline-flex shrink-0 select-none", className)}>
+        <SageOrbCore size={size} voiceState={voiceState} />
+      </span>
+    );
+  }
   const shown = state ?? (reactive ? petStateForVoice(voiceState) : "idle");
   return (
     <span data-testid="pet-mark" data-pet={pet.id} className={cn("inline-flex shrink-0 select-none", className)}>
